@@ -71,6 +71,57 @@ npm run dev
 | 装帧修复 | `bind_repair` | 装帧记录 | 古籍编号、装帧类型、修复材料 |
 | 应急方案 | `emergency` | 应急记录 | 方案名称、适用场景、演练日期 |
 
+## 工时核销底单（经费项目 × 修复工序）
+
+经费项目除登记金额外，新增按实际工序工时办理核销的「工时核销底单」能力，
+后端领域逻辑在 `backend/app/services/reconcile.py`，独立表（`wr_process`、
+`wr_sheet`、`wr_sheet_line`、`wr_receipt`、`wr_writeoff`）与模块 JSON 同库存储，
+不改变既有 20 个业务模块的数量与通用资源路由。
+
+业务流程与规则：
+
+1. 财务在「经费项目」页（或独立的「工时核销底单」页 `/reconcile`）选择项目档案
+   与古籍范围（可勾选具体工序），导出底单 CSV；底单只收录**项目范围内、状态
+   已确认且实际工时大于 0** 的工序。
+2. 在底单弹窗逐笔录入原收据编号与实际金额（可保存草稿或直接提交核销）；部分回填
+   时保留未核销原因，并在明细与回执上记录该笔之后的项目剩余可用金额与工序未办差额。
+3. 核销提交按 **「原收据编号 + 经费项目」幂等**：断线重试命中同一幂等键只返回
+   同一笔回执，不重复扣款。
+4. 同一工序完成记录只能由一个项目核销（跨项目重复核销被拒绝）；同一项目已确认
+   核销总额不得超过项目经费，超额提交被拒绝。
+5. 确认收据期间工序撤回的：**撤回前已受理的原收据仍可凭原编号继续核销**（受理在先、
+   办理依据存续，依据见 `GET /api/reconcile/policy` 的 `WITHDRAW_ACCEPTED`）；
+   撤回后无在先受理的新收据不予核销；已核销回执与账目不因撤回冲销或丢账；同一底单
+   内其他工序（如乙工序）独立核销。
+6. 可按原收据编号查询实际确认金额、回执编号、核销时间与待核事项；「修复工序」页
+   新增工序工时核销视图，展示每道工序的可核销 / 已核销状态、已核销金额与未办差额，
+   并支持工序撤回与详情查看。
+
+主要接口（均返回 HTTP 200，业务失败以 `{ok:false,message}` 表达）：
+
+| 方法与路径 | 作用 |
+| --- | --- |
+| `GET /api/reconcile/policy` | 工时核销办理依据（成文规则） |
+| `GET /api/reconcile/projects` | 项目核销概览（经费、已核销、剩余余额） |
+| `GET /api/reconcile/processes` | 工序工时记录及核销状态（可按古籍/状态过滤） |
+| `POST /api/reconcile/processes` | 登记工序工时完成记录（`{values:{...}}` 或扁平） |
+| `POST /api/reconcile/processes/{code}/actions` | 工序动作：`确认完成` / `撤回工序` / `恢复工序` |
+| `GET /api/reconcile/restore/{restore_id}/work` | 某修复单下挂工序的核销视图 |
+| `POST /api/reconcile/sheets` | 按项目+范围+可选 `process_codes` 导出底单 |
+| `GET /api/reconcile/sheets` / `/{sheet_no}` | 底单列表 / 明细 |
+| `GET /api/reconcile/sheets/{sheet_no}/download` | 下载底单 CSV 文件 |
+| `POST /api/reconcile/sheets/{sheet_no}/lines/{line_id}/fill` | 回填收据编号、实际金额、未核销原因 |
+| `POST /api/reconcile/receipts/accept` | 受理原收据（已受理、未扣款） |
+| `POST /api/reconcile/writeoffs/submit` | 核销提交（幂等生成回执、扣减余额） |
+| `POST /api/reconcile/receipts/confirm` | 确认已受理收据扣款（同一幂等核心） |
+| `GET /api/reconcile/receipts/{receipt_no}` | 按原收据编号查明确认金额/回执/待核事项 |
+| `GET /api/reconcile/writeoffs` | 核销回执列表 |
+
+`/api/workhour/...` 与 `/api/grant/{grant_id}/reconcile/...` 提供等价别名。
+示例场景由服务引导幂等写入：项目 **P1**（经费 200 元，范围 BK-0001）、
+`GX-BK0001-JIA` 甲工序 100 元（原收据 `SJ-P1-JIA-001` 已受理待确认）、
+`GX-BK0001-YI` 乙工序 80 元，底单 `HD-P1-BK0001-001`。
+
 ## 约定
 
 - 全部模块共享`frontend/src/views/WorkbenchView.vue|tsx`和一套资源路由。

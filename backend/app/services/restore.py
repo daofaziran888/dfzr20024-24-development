@@ -48,6 +48,20 @@ class RestoreService(BaseModuleService):
         rows.append(entry)
         return entry, []
 
+    def run_action(self, entry_id: int, action: str) -> tuple[dict[str, Any] | None, str]:
+        entry, message = super().run_action(entry_id, action)
+        # 修复单撤回提交后（modules 事务已提交、写锁已释放）联动其下挂工时工序：
+        # 工序置为已撤回，但已受理收据与已核销回执全部保留。
+        if entry is not None and action == "撤回记录":
+            try:
+                from app.services.reconcile import reconcile_service
+
+                reconcile_service.on_restore_withdrawn(entry_id, f"修复单 {entry_id} 撤回联动")
+            except Exception:
+                # 核销表尚未就绪等极端情况下不阻断既有修复单流转。
+                pass
+        return entry, message
+
     def job_timeline(self) -> list[dict[str, Any]]:
         """返回修复工序时间线数据。"""
         rows = store.rows(self.MODULE)

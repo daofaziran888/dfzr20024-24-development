@@ -1,0 +1,351 @@
+/* 工时核销底单面板样式：复用全局主题变量与表格/按钮约定。 */
+
+.recon-panel {
+  margin: 22px 0 8px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.recon-panel + .recon-panel {
+  margin-top: 22px;
+}
+
+.recon-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.recon-panel-head h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #193a30;
+}
+
+.panel-head-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.recon-notice {
+  margin: 8px 0;
+  padding: 9px 12px;
+  border: 1px solid #b7d8c4;
+  background: #eef7f0;
+  color: #175849;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.recon-error {
+  margin: 8px 0;
+  padding: 9px 12px;
+  border: 1px solid #f0c4be;
+  background: #fdf3f2;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* 办理依据 */
+.policy-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+
+.policy-item {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--brand);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fafcf9;
+}
+
+.policy-item strong {
+  font-size: 13px;
+  color: #175849;
+}
+
+.policy-item p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* 导出表单 */
+.recon-export-form {
+  align-items: flex-end;
+}
+
+.recon-field {
+  min-width: 220px;
+}
+
+.recon-field.recon-grow {
+  flex: 1;
+  min-width: 260px;
+}
+
+.recon-field select,
+.recon-field input {
+  width: 100%;
+}
+
+.recon-stats {
+  margin: 12px 0;
+}
+
+.recon-balance {
+  color: #b45309 !important;
+}
+
+/* 工序勾选 */
+.pick-box {
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 10px 0 14px;
+  font-size: 13px;
+  background: #fbfdfb;
+}
+
+.pick-box summary {
+  cursor: pointer;
+  color: #344e40;
+  font-weight: 600;
+}
+
+.pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.pick-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #e6ede7;
+  font-size: 13px;
+}
+
+.pick-code {
+  font-family: 'IBM Plex Mono', monospace;
+  color: #175849;
+  font-weight: 600;
+}
+
+.pick-amount {
+  color: var(--muted);
+  font-size: 12px;
+  margin-left: auto;
+}
+
+.recon-section-title {
+  margin: 18px 0 8px;
+  font-size: 15px;
+  color: #193a30;
+}
+
+/* 徽标 */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.badge-ok {
+  background: #e7f4ec;
+  border-color: #b7d8c4;
+  color: #175849;
+}
+
+.badge-warn {
+  background: #fdf3e3;
+  border-color: #ecd2a3;
+  color: #9a6208;
+}
+
+.badge-danger {
+  background: #fdf3f2;
+  border-color: #f0c4be;
+  color: #b42318;
+}
+
+.badge-muted {
+  background: #eef2f0;
+  border-color: #cfdbd5;
+  color: #50665e;
+}
+
+.voucher-no {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.gap-value {
+  color: #b45309;
+  font-weight: 600;
+}
+
+.primary-link {
+  font-weight: 700;
+}
+
+.danger-link {
+  color: #b42318 !important;
+}
+
+.done-text {
+  color: #175849;
+  font-size: 12px;
+}
+
+.basis-strip {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  background: #f4f8f2;
+  border: 1px solid #cfdbd5;
+  border-left: 3px solid #708c70;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #344e40;
+}
+
+/* 查询结果 */
+.lookup-box {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  background: #fbfdfb;
+}
+
+.lookup-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.lookup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.lookup-grid > div,
+.create-grid {
+  background: #fff;
+  border: 1px solid #e6ede7;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.lookup-grid span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.lookup-grid strong {
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.pending-list,
+.record-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #344e40;
+}
+
+.basis-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #f4f8f2;
+  border-left: 3px solid var(--brand);
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #344e40;
+}
+
+/* 弹窗 */
+.recon-modal {
+  width: min(1080px, 100%);
+}
+
+.modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.fill-table .cell-input {
+  width: 100%;
+  min-width: 110px;
+  border: 1px solid #9eafa4;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.fill-table .cell-input.narrow {
+  min-width: 84px;
+}
+
+.fill-table .cell-input:disabled {
+  background: #f1f4f2;
+  color: var(--muted);
+}
+
+.create-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+
+.create-grid .create-field {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 720px) {
+  .recon-panel {
+    padding: 12px;
+  }
+  .pick-amount {
+    margin-left: 0;
+  }
+}
